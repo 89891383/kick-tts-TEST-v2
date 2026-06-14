@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polish Kick TTS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0e0e10;
+            color: #efeff1;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: #18181b;
+            border-radius: 12px;
+            border: 2px solid #53fc18;
+            box-shadow: 0 0 30px rgba(83, 252, 24, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #53fc18 0%, #3dd80a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            font-weight: 400;
+            color: #adadb8;
+            margin-top: 10px;
+        }
+
+        .section {
+            background: #18181b;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #2d2d35;
+        }
+
+        h2 {
+            color: #53fc18;
+            font-size: 1.6em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        h3 {
+            color: #efeff1;
+            font-size: 1.15em;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .generator {
+            background: #1f1f23;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #53fc18;
+            box-shadow: 0 0 20px rgba(83, 252, 24, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group.hidden {
+            display: none;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #efeff1;
+            font-size: 0.95em;
+        }
+
+        input[type="text"], input[type="number"], input[type="range"], select {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0e0e10;
+            border: 2px solid #2d2d35;
+            border-radius: 8px;
+            color: #efeff1;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            transition: all 0.2s ease;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #18181b;
+            color: #efeff1;
+            padding: 12px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #53fc18;
+            box-shadow: 0 0 0 3px rgba(83, 252, 24, 0.1);
+        }
+
+        input:hover, select:hover {
+            border-color: #53fc18;
+        }
+
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .range-container input[type="range"] {
+            flex: 1;
+        }
+
+        .range-value {
+            min-width: 60px;
+            text-align: center;
+            background: rgba(83, 252, 24, 0.1);
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: #53fc18;
+            font-weight: 600;
+            border: 1px solid #53fc18;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            background: #2d2d35;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #53fc18;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(83, 252, 24, 0.5);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #53fc18;
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 0 5px rgba(83, 252, 24, 0.5);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .checkbox-item {
+            background: #0e0e10;
+            border: 2px solid #2d2d35;
+            border-radius: 8px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item:hover {
+            border-color: #53fc18;
+            background: rgba(83, 252, 24, 0.05);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #53fc18;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            color: #efeff1;
+            font-size: 0.9em;
+        }
+
+        .checkbox-item.checked {
+            border-color: #53fc18;
+            background: rgba(83, 252, 24, 0.08);
+        }
+
+        button {
+            background: linear-gradient(135deg, #53fc18 0%, #3dd80a 100%);
+            color: #0e0e10;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(83, 252, 24, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            background: rgba(83, 252, 24, 0.08);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border: 2px solid #53fc18;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .url-display {
+            background: #0e0e10;
+            padding: 16px;
+            border-radius: 8px;
+            word-break: break-all;
+            color: #53fc18;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+            border: 1px solid #2d2d35;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #53fc18 0%, #3dd80a 100%);
+            margin-top: 10px;
+        }
+
+        .copy-btn:hover {
+            box-shadow: 0 8px 25px rgba(83, 252, 24, 0.4);
+        }
+
+        code {
+            background: #0e0e10;
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: #53fc18;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border: 1px solid #2d2d35;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .voice-card {
+            background: #0e0e10;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #2d2d35;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .voice-card:hover {
+            border-color: #53fc18;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(83, 252, 24, 0.2);
+        }
+
+        .voice-name {
+            font-weight: 600;
+            color: #53fc18;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .voice-type {
+            font-size: 0.85em;
+            color: #adadb8;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #efeff1;
+            font-size: 0.95em;
+        }
+
+        ul li:before {
+            content: "▸";
+            color: #53fc18;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .info-box {
+            background: rgba(83, 252, 24, 0.08);
+            border-left: 4px solid #53fc18;
+            padding: 15px 18px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .info-box strong {
+            color: #53fc18;
+        }
+
+        .warning-box {
+            background: rgba(255, 165, 0, 0.08);
+            border-left: 4px solid #ffa500;
+            padding: 15px 18px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .warning-box strong {
+            color: #ffa500;
+        }
+
+        svg {
+            width: 35px;
+            height: 35px;
+        }
+
+        .voice-badge {
+            display: inline-block;
+            background: rgba(83, 252, 24, 0.15);
+            color: #53fc18;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .voice-badge.google {
+            background: rgba(66, 133, 244, 0.15);
+            color: #4285f4;
+        }
+
+        .voice-badge.microsoft {
+            background: rgba(0, 120, 212, 0.15);
+            color: #0078d4;
+        }
+
+        .voice-badge.streamelements {
+            background: rgba(138, 43, 226, 0.15);
+            color: #8a2be2;
+        }
+
+        /* === Mobile / IRL overlay helpers === */
+        #tts-unlock-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(14,14,16,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #tts-unlock-overlay button {
+            width: auto;
+            padding: 18px 36px;
+            font-size: 1.1em;
+        }
+
+        #tts-debug-box {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-height: 35vh;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.75);
+            color: #53fc18;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            padding: 6px 10px;
+            z-index: 999998;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .section, .generator {
+                padding: 25px 20px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="readme">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C10.9 2 10 2.9 10 4V12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12V4C14 2.9 13.1 2 12 2Z" fill="#53fc18"/>
+                    <path d="M19 10C19 6.1 15.9 3 12 3C8.1 3 5 6.1 5 10H7C7 7.2 9.2 5 12 5C14.8 5 17 7.2 17 10H19Z" fill="#53fc18" opacity="0.6"/>
+                    <path d="M12 16C8.1 16 5 12.9 5 9H7C7 11.8 9.2 14 12 14C14.8 14 17 11.8 17 9H19C19 12.9 15.9 16 12 16Z" fill="#53fc18" opacity="0.6"/>
+                    <path d="M11 16H13V22H11V16Z" fill="#53fc18"/>
+                    <path d="M8 22H16V20H8V22Z" fill="#53fc18"/>
+                </svg>
+                <h1>Polish Kick TTS</h1>
+            </div>
+            <p class="subtitle">System Text-to-Speech dla polskich streamerów Kick.com</p>
+        </header>
+
+        <div class="generator">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.7 19L13.6 9.9C14.5 7.6 14 4.9 12.1 3C9.6 0.5 5.6 0.5 3.1 3C0.6 5.5 0.6 9.5 3.1 12C5 13.9 7.7 14.4 10 13.5L13 16.5V19H15V17L17 19L15 21L16.4 22.4L18 20.8L19.6 22.4L21 21L19.4 19.4L21 17.8L19.6 16.4L17.6 18.4L17.6 18.4L19.7 19ZM5.2 10.9C3.5 9.2 3.5 6.6 5.2 4.9C6.9 3.2 9.5 3.2 11.2 4.9C12.9 6.6 12.9 9.2 11.2 10.9C9.5 12.6 6.9 12.6 5.2 10.9Z" fill="#53fc18"/>
+                </svg>
+                Generator Linku TTS
+            </h2>
+
+            <div class="info-box">
+                <strong>Nowość:</strong> Ten generator tworzy link, który możesz wykorzystać jako Browser Source w OBS/Streamlabs, jako Web Overlay w IRL Pro, oraz jako custom widget w StreamElements. Wersja po wdrożeniu na Vercel nie korzysta już z zewnętrznych proxy CORS, więc działa stabilniej na telefonie.
+            </div>
+
+            <div class="form-group">
+                <label for="channel">Nazwa Kanału (wymagane)</label>
+                <input type="text" id="channel" placeholder="np. twoj_nick" required>
+                <small style="color: #adadb8; font-size: 0.85em; display: block; margin-top: 8px;">
+                Wpisz swoją nazwę kanału dokładnie tak jak jest na Kick.com (z zachowaniem wielkości liter i znaków)
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="voice">Głos</label>
+                <select id="voice" onchange="handleVoiceChange()">
+                    <optgroup label="Oddcast TTS">
+                        <option value="Zosia">Zosia (Kobieta - Domyślny)</option>
+                        <option value="Agatka">Agatka (Kobieta)</option>
+                        <option value="Danota">Danota (Kobieta)</option>
+                        <option value="Krzysztof">Krzysztof (Mężczyzna)</option>
+                        <option value="Wojciech">Wojciech (Mężczyzna)</option>
+                    </optgroup>
+                    <optgroup label="Microsoft TTS">
+                        <option value="Adam">Adam (Mężczyzna - Microsoft)</option>
+                    </optgroup>
+                    <optgroup label="Google Translate TTS">
+                        <option value="GooglePL">Google Polish (Mężczyzna - Google)</option>
+                    </optgroup>
+                    <optgroup label="StreamElements TTS">
+                        <option value="SE-WavenetA">Wavenet-A (Kobieta - StreamElements)</option>
+                        <option value="SE-WavenetB">Wavenet-B (Mężczyzna - StreamElements)</option>
+                        <option value="SE-Jacek">Jacek (Mężczyzna - StreamElements)</option>
+                        <option value="SE-Maja">Maja (Kobieta - StreamElements)</option>
+                        <option value="SE-Ewa">Ewa (Kobieta - StreamElements)</option>
+                        <option value="SE-Jan">Jan (Mężczyzna - StreamElements)</option>
+                    </optgroup>
+                </select>
+                <small style="color: #ffa500; font-size: 0.85em; display: block; margin-top: 8px;">
+                    ⚠️ Głos "Adam" (Microsoft) korzysta z wbudowanego silnika TTS przeglądarki (Web Speech API). Na telefonach (IRL Pro, aplikacje mobilne) i w OBS/CEF zwykle <strong>nie jest dostępny</strong> — wiadomości tym głosem będą wtedy po prostu pomijane. Dla telefonu/IRL Pro polecane są głosy Oddcast, Google lub StreamElements.
+                </small>
+            </div>
+
+            <div class="form-group" id="speed-group">
+                <label for="speed">Prędkość mowy: <span id="speed-value">0</span></label>
+                <div class="range-container">
+                    <input type="range" id="speed" min="-3" max="3" value="0" step="1">
+                    <div class="range-value" id="speed-display">0</div>
+                </div>
+                <small style="color: #adadb8; font-size: 0.85em;">Wartości ujemne przyspieszają mowę, dodatnie zwalniają.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="volume">Głośność (0-100)</label>
+                <input type="number" id="volume" min="0" max="100" value="80">
+            </div>
+
+            <div class="form-group">
+                <label>Opcje Czytania</label>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="readnick" onchange="toggleCheckbox(this)">
+                    <label for="readnick">Czytaj nick użytkownika przed wiadomością</label>
+                </div>
+                <div class="checkbox-item" style="margin-top: 8px;">
+                    <input type="checkbox" id="readlinks" onchange="toggleCheckbox(this)">
+                    <label for="readlinks">Czytaj linki (jako "LINK")</label>
+                </div>
+                <div class="checkbox-item" style="margin-top: 8px;">
+                    <input type="checkbox" id="reademotes" onchange="toggleCheckbox(this)">
+                    <label for="reademotes">Czytaj emotki</label>
+                </div>
+                <small style="color: #adadb8; font-size: 0.85em; display: block; margin-top: 8px;">
+                    Domyślnie linki i emotki są ignorowane. Zaznacz opcje aby je czytać.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Uprawnienia</label>
+                <div class="info-box">
+                    <strong>Uwaga:</strong> Broadcaster ma zawsze dostęp niezależnie od ustawień
+                </div>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="anyone" onchange="toggleCheckbox(this)">
+                        <label for="anyone">Każdy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="follower" onchange="toggleCheckbox(this)">
+                        <label for="follower">Obserwujący</label>
+                    </div>
+                    <div class="checkbox-item checked">
+                        <input type="checkbox" id="moderator" checked onchange="toggleCheckbox(this)">
+                        <label for="moderator">Moderator</label>
+                    </div>
+                    <div class="checkbox-item checked">
+                        <input type="checkbox" id="og" checked onchange="toggleCheckbox(this)">
+                        <label for="og">OG</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="subscriber" onchange="toggleCheckbox(this)">
+                        <label for="subscriber">Subskrybent</label>
+                    </div>
+                    <div class="checkbox-item checked">
+                        <input type="checkbox" id="vip" checked onchange="toggleCheckbox(this)">
+                        <label for="vip">VIP</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Format Wiadomości</label>
+                <div class="checkbox-item checked">
+                    <input type="checkbox" id="pretext" checked onchange="toggleCheckbox(this)">
+                    <label for="pretext">Wymagaj "tts" przed wiadomością</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tryb diagnostyczny</label>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="debug" onchange="toggleCheckbox(this)">
+                    <label for="debug">Pokaż panel debugowania na overlayu (przyda się przy testach na telefonie/IRL Pro)</label>
+                </div>
+            </div>
+
+            <button onclick="generateURL()">Wygeneruj Link TTS</button>
+
+            <div class="result" id="result">
+                <h3>Twój Link TTS:</h3>
+                <div class="url-display" id="url-display"></div>
+                <button class="copy-btn" onclick="copyURL()">Skopiuj Link</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19Z" fill="#53fc18"/>
+                    <path d="M7 17H9V10H7V17ZM11 17H13V7H11V17ZM15 17H17V13H15V17Z" fill="#53fc18"/>
+                </svg>
+                Co to jest?
+            </h2>
+            <p>Polish Kick TTS to system Text-to-Speech dla polskich streamerów Kick.com. Gdy użytkownicy wysyłają wiadomości na czacie, będą one automatycznie czytane na głos przy użyciu polskiej syntezy mowy.</p>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7V17C2 17 2 22 12 22C22 22 22 17 22 17V7L12 2Z" stroke="#53fc18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M12 11C13.66 11 15 9.66 15 8C15 6.34 13.66 5 12 5C10.34 5 9 6.34 9 8C9 9.66 10.34 11 12 11Z" fill="#53fc18"/>
+                    <path d="M12 11C9 11 6 12.79 6 15V17H18V15C18 12.79 15 11 12 11Z" fill="#53fc18" opacity="0.6"/>
+                </svg>
+                Funkcje
+            </h2>
+            <ul>
+                <li>13 polskich głosów (męskich i żeńskich) - Oddcast + Microsoft + Google + StreamElements TTS</li>
+                <li>Regulacja prędkości mowy od -3 (szybciej) do +3 (wolniej) - dla Oddcast i Microsoft</li>
+                <li>Opcja czytania nicku użytkownika przed wiadomością</li>
+                <li>Opcjonalne czytanie linków i emotek (domyślnie wyłączone)</li>
+                <li>Szczegółowa kontrola uprawnień (Każdy, Obserwujący, Moderator, OG, Subskrybent, VIP)</li>
+                <li>Opcjonalne wymaganie przedrostka "tts"</li>
+                <li>Kontrola głośności 0-100</li>
+                <li>Automatyczne filtrowanie wiadomości botów</li>
+                <li>Perfekcyjne kolejkowanie wiadomości FIFO</li>
+                <li>Komenda !skiptts dla broadcastera do pomijania aktualnego TTS</li>
+                <li>Wbudowany proxy do Kick API i Google TTS (działa na OBS, StreamElements i w aplikacjach mobilnych typu IRL Pro)</li>
+                <li>Tryb diagnostyczny (<code>debug=on</code>) z podglądem logów wprost na overlayu</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="3" fill="#53fc18"/>
+                    <path d="M19.4 15C19.5 14.7 19.5 14.3 19.4 14L21.5 12.3C21.7 12.1 21.7 11.8 21.6 11.6L19.6 8.4C19.5 8.2 19.2 8.1 19 8.2L16.6 9.2C16.1 8.8 15.6 8.5 15 8.3L14.6 5.7C14.6 5.5 14.4 5.3 14.2 5.3H10.2C10 5.3 9.8 5.5 9.8 5.7L9.4 8.3C8.8 8.5 8.3 8.8 7.8 9.2L5.4 8.2C5.2 8.1 4.9 8.2 4.8 8.4L2.8 11.6C2.7 11.8 2.7 12.1 2.9 12.3L5 14C4.9 14.3 4.9 14.7 5 15L2.9 16.7C2.7 16.9 2.7 17.2 2.8 17.4L4.8 20.6C4.9 20.8 5.2 20.9 5.4 20.8L7.8 19.8C8.3 20.2 8.8 20.5 9.4 20.7L9.8 23.3C9.8 23.5 10 23.7 10.2 23.7H14.2C14.4 23.7 14.6 23.5 14.6 23.3L15 20.7C15.6 20.5 16.1 20.2 16.6 19.8L19 20.8C19.2 20.9 19.5 20.8 19.6 20.6L21.6 17.4C21.7 17.2 21.7 16.9 21.5 16.7L19.4 15Z" fill="#53fc18" opacity="0.6"/>
+                </svg>
+                Dostępne Głosy
+            </h2>
+            <div class="voice-grid">
+                <div class="voice-card">
+                    <div class="voice-name">Zosia</div>
+                    <div class="voice-type">Kobieta</div>
+                    <div class="voice-badge">Oddcast</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Agatka</div>
+                    <div class="voice-type">Kobieta</div>
+                    <div class="voice-badge">Oddcast</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Danota</div>
+                    <div class="voice-type">Kobieta</div>
+                    <div class="voice-badge">Oddcast</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Krzysztof</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge">Oddcast</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Wojciech</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge">Oddcast</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Adam</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge microsoft">Microsoft</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Google Polish</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge google">Google</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Wavenet-A</div>
+                    <div class="voice-type">Kobieta</div>
+                    <div class="voice-badge streamelements">StreamElements</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Wavenet-B</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge streamelements">StreamElements</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Jacek</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge streamelements">StreamElements</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Maja</div>
+                    <div class="voice-type">Kobieta</div>
+                    <div class="voice-badge streamelements">StreamElements</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Ewa</div>
+                    <div class="voice-type">Kobieta</div>
+                    <div class="voice-badge streamelements">StreamElements</div>
+                </div>
+                <div class="voice-card">
+                    <div class="voice-name">Jan</div>
+                    <div class="voice-type">Mężczyzna</div>
+                    <div class="voice-badge streamelements">StreamElements</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 7h2v2h-2V7zm0 4h2v6h-2v-6z" fill="#53fc18"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="#53fc18" opacity="0.6"/>
+                </svg>
+                Komendy Broadcastera
+            </h2>
+            <div class="warning-box">
+                <strong>!skiptts</strong> - Natychmiastowe pomijanie aktualnie czytanej wiadomości TTS
+            </div>
+            <p>Jako broadcaster możesz użyć komendy <code>!skiptts</code> na czacie, aby zatrzymać i pominąć aktualnie odtwarzane TTS. Jest to przydatne, gdy chcesz szybko przerwać długą lub nieodpowiednią wiadomość.</p>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.9 12C3.9 10.29 5.29 8.9 7 8.9H11V7H7C4.24 7 2 9.24 2 12C2 14.76 4.24 17 7 17H11V15.1H7C5.29 15.1 3.9 13.71 3.9 12Z" fill="#53fc18"/>
+                    <path d="M8 13H16V11H8V13Z" fill="#53fc18"/>
+                    <path d="M17 7H13V8.9H17C18.71 8.9 20.1 10.29 20.1 12C20.1 13.71 18.71 15.1 17 15.1H13V17H17C19.76 17 22 14.76 22 12C22 9.24 19.76 7 17 7Z" fill="#53fc18"/>
+                </svg>
+                Parametry URL
+            </h2>
+
+            <h3><code>channel</code> (wymagane)</h3>
+            <p>Nazwa Twojego kanału Kick.com</p>
+
+            <h3><code>voice</code> (opcjonalne)</h3>
+            <p>Nazwa głosu: Zosia, Agatka, Danota, Krzysztof, Wojciech, Adam, GooglePL, SE-WavenetA, SE-WavenetB, SE-Jacek, SE-Maja, SE-Ewa, SE-Jan</p>
+            <p>Domyślnie: Zosia</p>
+
+            <h3><code>speed</code> (opcjonalne)</h3>
+            <p>Prędkość mowy od -3 do 3 (tylko dla Oddcast i Microsoft)</p>
+            <p>-3 = najszybciej, 0 = normalna prędkość, 3 = najwolniej</p>
+            <p>Domyślnie: 0</p>
+            <p><em>Uwaga: Parametr speed jest ignorowany dla głosów Google TTS i StreamElements TTS</em></p>
+
+            <h3><code>volume</code> (opcjonalne)</h3>
+            <p>Poziom głośności od 0 do 100</p>
+            <p>Domyślnie: 80</p>
+
+            <h3><code>readnick</code> (opcjonalne)</h3>
+            <p>Czytaj nick użytkownika przed wiadomością</p>
+            <p>Wartości: on / off (Domyślnie: off)</p>
+
+            <h3><code>readlinks</code> (opcjonalne)</h3>
+            <p>Czytaj linki jako słowo "LINK"</p>
+            <p>Wartości: on / off (Domyślnie: off - linki są ignorowane)</p>
+
+            <h3><code>reademotes</code> (opcjonalne)</h3>
+            <p>Czytaj nazwy emotek</p>
+            <p>Wartości: on / off (Domyślnie: off - emotki są ignorowane)</p>
+
+            <h3>Parametry Uprawnień:</h3>
+            <ul>
+                <li><code>anyone=on</code> - Pozwól wszystkim</li>
+                <li><code>follower=on</code> - Pozwól obserwującym</li>
+                <li><code>moderator=on</code> - Pozwól moderatorom (domyślnie włączone)</li>
+                <li><code>og=on</code> - Pozwól posiadaczom odznaki OG (domyślnie włączone)</li>
+                <li><code>subscriber=on</code> - Pozwól subskrybentom</li>
+                <li><code>vip=on</code> - Pozwól VIP-om (domyślnie włączone)</li>
+            </ul>
+
+            <h3><code>pretext</code> (opcjonalne)</h3>
+            <p>Wymagaj "tts" na początku wiadomości</p>
+            <p>Wartości: on / off (Domyślnie: on - wymagane)</p>
+
+            <h3><code>debug</code> (opcjonalne)</h3>
+            <p>Wyświetla na overlayu mały panel z logami (połączenie WS, kolejka, błędy audio). Przydatne przy testach na telefonie / IRL Pro, gdzie nie masz dostępu do konsoli developerskiej.</p>
+            <p>Wartości: on / off (Domyślnie: off)</p>
+        </div>
+
+        <div class="section">
+            <h2>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#53fc18"/>
+                    <path d="M2 17L12 22L22 17V12L12 17L2 12V17Z" fill="#53fc18" opacity="0.6"/>
+                </svg>
+                Jak Używać
+            </h2>
+            <ul>
+                <li>Wygeneruj swój link TTS używając generatora powyżej</li>
+                <li><strong>OBS / Streamlabs:</strong> dodaj go jako Browser Source, wymiary 800x600 (rozmiar nie ma znaczenia, overlay jest niewidoczny)</li>
+                <li><strong>IRL Pro:</strong> Ustawienia → Overlays → Web Overlays → New web overlay → wklej link</li>
+                <li><strong>StreamElements:</strong> dodaj jako "Custom Widget" / "Static" w edytorze overlayu i wklej ten sam link jako źródło, lub dodaj jako dodatkowy Browser Source w OBS razem z resztą overlayów SE</li>
+                <li>Zacznij streamować</li>
+                <li>Autoryzowani użytkownicy mogą teraz wysyłać wiadomości rozpoczynające się od "tts", które będą czytane na głos</li>
+                <li>Używaj <code>!skiptts</code> aby pominąć aktualne TTS</li>
+                <li>Jeśli dźwięk nie odtwarza się od razu po starcie streamu, kliknij/dotknij raz ekran w aplikacji — niektóre aplikacje mobilne wymagają jednej interakcji, aby odblokować odtwarzanie audio</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Handle voice change to show/hide speed option
+        function handleVoiceChange() {
+            const voice = document.getElementById('voice').value;
+            const speedGroup = document.getElementById('speed-group');
+
+            // Hide speed for Google TTS and StreamElements TTS
+            if (voice === 'GooglePL' || voice.startsWith('SE-')) {
+                speedGroup.classList.add('hidden');
+                // Reset speed to 0 when these voices are selected
+                document.getElementById('speed').value = '0';
+                document.getElementById('speed-value').textContent = '0';
+                document.getElementById('speed-display').textContent = '0';
+            } else {
+                speedGroup.classList.remove('hidden');
+            }
+        }
+
+        // Update speed display
+        document.getElementById('speed').addEventListener('input', function() {
+            const value = this.value;
+            document.getElementById('speed-value').textContent = value;
+            document.getElementById('speed-display').textContent = value;
+        });
+
+        function toggleCheckbox(checkbox) {
+            const parent = checkbox.parentElement;
+            if (checkbox.checked) {
+                parent.classList.add('checked');
+            } else {
+                parent.classList.remove('checked');
+            }
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const hasChannel = urlParams.has('channel');
+
+        if (hasChannel) {
+            document.getElementById('readme').style.display = 'none';
+            document.body.style.background = 'transparent';
+            initTTS();
+        }
+
+        function generateURL() {
+            const channel = document.getElementById('channel').value.trim();
+            const voice = document.getElementById('voice').value;
+            const speed = document.getElementById('speed').value;
+            const volume = document.getElementById('volume').value;
+            const readnick = document.getElementById('readnick').checked;
+            const readlinks = document.getElementById('readlinks').checked;
+            const reademotes = document.getElementById('reademotes').checked;
+
+            const anyone = document.getElementById('anyone').checked;
+            const follower = document.getElementById('follower').checked;
+            const moderator = document.getElementById('moderator').checked;
+            const og = document.getElementById('og').checked;
+            const subscriber = document.getElementById('subscriber').checked;
+            const vip = document.getElementById('vip').checked;
+            const pretext = document.getElementById('pretext').checked;
+            const debug = document.getElementById('debug').checked;
+
+            if (!channel) {
+                alert('Proszę podać nazwę kanału!');
+                return;
+            }
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            let url = baseUrl + '?channel=' + encodeURIComponent(channel);
+
+            if (voice !== 'Zosia') url += '&voice=' + voice;
+            // Only add speed parameter if not Google TTS or StreamElements TTS
+            if (speed !== '0' && voice !== 'GooglePL' && !voice.startsWith('SE-')) url += '&speed=' + speed;
+            if (volume !== '80') url += '&volume=' + volume;
+            if (readnick) url += '&readnick=on';
+            if (readlinks) url += '&readlinks=on';
+            if (reademotes) url += '&reademotes=on';
+            if (anyone) url += '&anyone=on';
+            if (follower) url += '&follower=on';
+            if (moderator) url += '&moderator=on';
+            if (og) url += '&og=on';
+            if (subscriber) url += '&subscriber=on';
+            if (vip) url += '&vip=on';
+            if (pretext) url += '&pretext=on';
+            if (debug) url += '&debug=on';
+
+            document.getElementById('url-display').textContent = url;
+            document.getElementById('result').classList.add('show');
+        }
+
+        function copyURL() {
+            const urlText = document.getElementById('url-display').textContent;
+            navigator.clipboard.writeText(urlText).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Skopiowano!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        function initTTS() {
+            const kick = urlParams.get('channel') || 'twoj-nick';
+
+            // ===============================================
+            // DEBUG PANEL (widoczny tylko z ?debug=on)
+            // ===============================================
+            const DEBUG = urlParams.get('debug') === 'on';
+            let debugBox = null;
+            function dlog(...args) {
+                const msg = args.map(a => {
+                    if (a instanceof Error) return a.message;
+                    if (typeof a === 'object') {
+                        try { return JSON.stringify(a); } catch (e) { return String(a); }
+                    }
+                    return String(a);
+                }).join(' ');
+                console.log('[TTS]', msg);
+                if (!DEBUG) return;
+                if (!debugBox) {
+                    debugBox = document.createElement('div');
+                    debugBox.id = 'tts-debug-box';
+                    document.body.appendChild(debugBox);
+                }
+                const line = document.createElement('div');
+                line.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+                debugBox.appendChild(line);
+                debugBox.scrollTop = debugBox.scrollHeight;
+                while (debugBox.children.length > 60) {
+                    debugBox.removeChild(debugBox.firstChild);
+                }
+            }
+
+            dlog('Start overlay dla kanału:', kick);
+
+            // ===============================================
+            // ODBLOKOWANIE AUDIO NA URZĄDZENIACH MOBILNYCH
+            // ===============================================
+            // Wiele aplikacji mobilnych (w tym webview używane przez
+            // aplikacje typu IRL Pro) blokuje autoodtwarzanie dźwięku,
+            // dopóki nie nastąpi jedna interakcja użytkownika (dotyk/klik).
+            // Poniższy kod "odblokowuje" audio przy pierwszym dotyku/kliku,
+            // ale nie blokuje normalnego działania w OBS (gdzie żadny taki
+            // event po prostu nigdy nie wystąpi i nie jest potrzebny).
+            let audioUnlocked = false;
+            function unlockAudio() {
+                if (audioUnlocked) return;
+                audioUnlocked = true;
+                try {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) {
+                        const ctx = new AC();
+                        const buffer = ctx.createBuffer(1, 1, 22050);
+                        const source = ctx.createBufferSource();
+                        source.buffer = buffer;
+                        source.connect(ctx.destination);
+                        source.start(0);
+                        if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+                    }
+                } catch (e) { /* ignore */ }
+                try {
+                    const silent = new Audio('data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+                    silent.play().catch(() => {});
+                } catch (e) { /* ignore */ }
+                dlog('Audio odblokowane (po interakcji użytkownika)');
+            }
+            ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
+                document.addEventListener(evt, unlockAudio, { once: true, passive: true });
+            });
+
+            const voices = {
+                'Agatka': { EID: '4', LID: '14', VID: '1', type: 'oddcast' },
+                'Danota': { EID: '7', LID: '14', VID: '1', type: 'oddcast' },
+                'Krzysztof': { EID: '2', LID: '14', VID: '2', type: 'oddcast' },
+                'Wojciech': { EID: '7', LID: '14', VID: '2', type: 'oddcast' },
+                'Zosia': { EID: '2', LID: '14', VID: '1', type: 'oddcast' },
+                'Adam': { name: 'Microsoft Adam - Polish (Poland)', type: 'webspeech' },
+                'GooglePL': { lang: 'pl', type: 'google' },
+                'SE-WavenetA': { voice: 'pl-PL-Wavenet-A', type: 'streamelements' },
+                'SE-WavenetB': { voice: 'pl-PL-Wavenet-B', type: 'streamelements' },
+                'SE-Jacek': { voice: 'Jacek', type: 'streamelements' },
+                'SE-Maja': { voice: 'Maja', type: 'streamelements' },
+                'SE-Ewa': { voice: 'Ewa', type: 'streamelements' },
+                'SE-Jan': { voice: 'Jan', type: 'streamelements' }
+            };
+
+            const voiceName = urlParams.get('voice') || 'Zosia';
+            const selectedVoice = voices[voiceName] || voices['Zosia'];
+
+            const volume = parseInt(urlParams.get('volume')) || 80;
+            // For Google TTS and StreamElements, always use 0 (ignored anyway)
+            const speed = (selectedVoice.type === 'google' || selectedVoice.type === 'streamelements') ? 0 : (parseInt(urlParams.get('speed')) || 0);
+            const readnick = urlParams.get('readnick') === 'on';
+            const readlinks = urlParams.get('readlinks') === 'on';
+            const reademotes = urlParams.get('reademotes') === 'on';
+            const anyone = urlParams.get('anyone') === 'on';
+            const follower = urlParams.get('follower') === 'on';
+            const moderator = urlParams.get('moderator') === 'on';
+            const og = urlParams.get('og') === 'on';
+            const subscriber = urlParams.get('subscriber') === 'on';
+            const vip = urlParams.get('vip') === 'on';
+            const pretext = urlParams.get('pretext') === 'on';
+
+            dlog('Konfiguracja:', { voiceName, speed, volume, readnick, readlinks, reademotes, anyone, follower, moderator, og, subscriber, vip, pretext });
+
+            const badgesConfig = {
+                'moderator': moderator,
+                'vip': vip,
+                'og': og,
+                'subscriber': subscriber,
+                'broadcaster': true
+            };
+
+            const excludedKickBots = [
+                'kickbot', 'botrix', 'mrbeefbot', 'intrx', 'livebot',
+                'logibot', 'lottobot', 'squadbot', 'notibot', 'percent',
+                'casterlabs', 'ayybabz', 'babblechat'
+            ];
+
+            // ===============================================
+            // SYSTEM KOLEJKOWANIA WIADOMOŚCI
+            // ===============================================
+            const messageQueue = [];
+            let isProcessingQueue = false;
+            let audio = null;
+            let speechSynthesis = window.speechSynthesis;
+            let currentUtterance = null;
+
+            // Funkcja do dzielenia tekstu na fragmenty (dla Google TTS - limit 200 znaków)
+            function splitTextIntoChunks(text, maxLength = 200) {
+                const chunks = [];
+                const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+
+                let currentChunk = '';
+
+                for (const sentence of sentences) {
+                    if (currentChunk.length + sentence.length <= maxLength) {
+                        currentChunk += sentence;
+                    } else {
+                        if (currentChunk) {
+                            chunks.push(currentChunk.trim());
+                        }
+
+                        // Jeśli pojedyncze zdanie jest dłuższe niż limit, podziel po słowach
+                        if (sentence.length > maxLength) {
+                            const words = sentence.split(' ');
+                            currentChunk = '';
+
+                            for (const word of words) {
+                                if (currentChunk.length + word.length + 1 <= maxLength) {
+                                    currentChunk += (currentChunk ? ' ' : '') + word;
+                                } else {
+                                    if (currentChunk) {
+                                        chunks.push(currentChunk.trim());
+                                    }
+                                    currentChunk = word;
+                                }
+                            }
+                        } else {
+                            currentChunk = sentence;
+                        }
+                    }
+                }
+
+                if (currentChunk) {
+                    chunks.push(currentChunk.trim());
+                }
+
+                return chunks.length > 0 ? chunks : [text];
+            }
+
+            // Pomocnicza funkcja: odtwarza dźwięk z danego URL i czeka na koniec.
+            // Nigdy nie "wiesza" kolejki - błędy są tylko logowane.
+            function playAudioUrl(ttsUrl, volumeLevel, label) {
+                return new Promise((resolve) => {
+                    audio = new Audio(ttsUrl);
+                    audio.volume = volumeLevel / 100;
+
+                    // Bezpiecznik: jeśli audio z jakiegokolwiek powodu nigdy nie
+                    // wystartuje/zakończy się (np. zablokowane autoplay na
+                    // telefonie), nie blokujemy kolejki w nieskończoność.
+                    const safetyTimeout = setTimeout(() => {
+                        dlog(label + ': timeout - przechodzę dalej');
+                        if (audio) {
+                            try { audio.pause(); } catch (e) {}
+                        }
+                        audio = null;
+                        resolve();
+                    }, 20000);
+
+                    audio.addEventListener('ended', function() {
+                        clearTimeout(safetyTimeout);
+                        audio = null;
+                        resolve();
+                    });
+
+                    audio.addEventListener('error', function(e) {
+                        clearTimeout(safetyTimeout);
+                        dlog(label + ': błąd audio', (audio && audio.error) ? audio.error.code : e);
+                        audio = null;
+                        resolve();
+                    });
+
+                    audio.play().catch(err => {
+                        clearTimeout(safetyTimeout);
+                        dlog(label + ': play() odrzucony -', err && err.name);
+                        audio = null;
+                        resolve();
+                    });
+                });
+            }
+
+            // Google TTS - poprzez własny proxy /api/google-tts (bez CORS, bez corsproxy.io)
+            async function playGoogleTTS(text, volumeLevel) {
+                const chunks = splitTextIntoChunks(text, 200);
+                dlog('Google TTS - chunks:', chunks.length);
+
+                for (const chunk of chunks) {
+                    const ttsUrl = '/api/google-tts?q=' + encodeURIComponent(chunk);
+                    await playAudioUrl(ttsUrl, volumeLevel, 'Google TTS');
+                }
+            }
+
+            // StreamElements TTS
+            async function playStreamElementsTTS(text, voice, volumeLevel) {
+                const chunks = splitTextIntoChunks(text, 500); // StreamElements ma większy limit
+                dlog('StreamElements TTS - chunks:', chunks.length);
+
+                for (const chunk of chunks) {
+                    const encodedText = encodeURIComponent(chunk);
+                    const ttsUrl = `https://api.streamelements.com/kappa/v2/speech?voice=${voice}&text=${encodedText}&key=1fWQVbDjk8esigWnsUOIT41hBM-EDeKlorLbWFy3vGiAmvwh`;
+                    await playAudioUrl(ttsUrl, volumeLevel, 'StreamElements TTS');
+                }
+            }
+
+            // Funkcja do odtwarzania pojedynczej wiadomości TTS
+            async function playTTSSingle(text, volumeLevel, speedValue) {
+                const cleanText = text.replace(/%/g, 'percent');
+
+                try {
+                    if (selectedVoice.type === 'streamelements') {
+                        dlog('Odtwarzanie: StreamElements TTS');
+                        await playStreamElementsTTS(cleanText, selectedVoice.voice, volumeLevel);
+
+                    } else if (selectedVoice.type === 'google') {
+                        dlog('Odtwarzanie: Google Translate TTS');
+                        await playGoogleTTS(cleanText, volumeLevel);
+
+                    } else if (selectedVoice.type === 'webspeech') {
+                        // Web Speech API - dostępne głównie w przeglądarkach
+                        // desktopowych (Chrome/Edge). W OBS (CEF) i na
+                        // urządzeniach mobilnych zwykle brak zarejestrowanych
+                        // głosów - wtedy po prostu pomijamy wiadomość, żeby
+                        // nie zablokować kolejki.
+                        if (!speechSynthesis) {
+                            dlog('Web Speech API niedostępne - pomijam wiadomość (głos Adam wymaga przeglądarki desktopowej)');
+                            return;
+                        }
+
+                        const availableVoices = speechSynthesis.getVoices();
+                        if (!availableVoices || availableVoices.length === 0) {
+                            dlog('Brak zarejestrowanych głosów Web Speech API - pomijam wiadomość (głos Adam wymaga Chrome/Edge na komputerze)');
+                            return;
+                        }
+
+                        dlog('Odtwarzanie: Web Speech API (Adam)');
+                        await new Promise((resolve) => {
+                            const utterance = new SpeechSynthesisUtterance(cleanText);
+                            currentUtterance = utterance;
+
+                            const voiceMatch = availableVoices.find(v =>
+                                v.name.includes('Adam') ||
+                                v.lang === 'pl-PL'
+                            );
+
+                            if (voiceMatch) {
+                                utterance.voice = voiceMatch;
+                            }
+
+                            utterance.volume = volumeLevel / 100;
+                            utterance.rate = Math.pow(2, speedValue / 3);
+                            utterance.lang = 'pl-PL';
+
+                            // Bezpiecznik na wypadek, gdyby onend nigdy nie wystrzelił
+                            const safetyTimeout = setTimeout(() => {
+                                dlog('Web Speech API: timeout - przechodzę dalej');
+                                currentUtterance = null;
+                                resolve();
+                            }, Math.max(4000, cleanText.length * 180));
+
+                            utterance.onend = () => {
+                                clearTimeout(safetyTimeout);
+                                currentUtterance = null;
+                                resolve();
+                            };
+
+                            utterance.onerror = (e) => {
+                                clearTimeout(safetyTimeout);
+                                dlog('Web Speech API: błąd -', e && e.error);
+                                currentUtterance = null;
+                                resolve();
+                            };
+
+                            speechSynthesis.speak(utterance);
+                        });
+                    } else {
+                        // Oddcast TTS
+                        const ttsVoiceEID = selectedVoice.EID;
+                        const ttsVoiceLID = selectedVoice.LID;
+                        const ttsVoiceVID = selectedVoice.VID;
+
+                        let ttsUrl = 'https://cache-a.oddcast.com/tts/genC.php?EID=' + ttsVoiceEID + '&LID=' + ttsVoiceLID + '&VID=' + ttsVoiceVID + '&TXT=' + encodeURIComponent(cleanText);
+
+                        if (speedValue !== 0) {
+                            const reversedSpeed = -speedValue;
+                            ttsUrl += '&FX_TYPE=D&FX_LEVEL=' + reversedSpeed;
+                        }
+
+                        dlog('Odtwarzanie: Oddcast TTS');
+                        await playAudioUrl(ttsUrl, volumeLevel, 'Oddcast TTS');
+                    }
+                } catch (error) {
+                    dlog('TTS error:', error);
+                }
+            }
+
+            // Główna funkcja przetwarzająca kolejkę
+            async function processQueue() {
+                if (isProcessingQueue) {
+                    return;
+                }
+
+                isProcessingQueue = true;
+                dlog('Queue processor started');
+
+                while (messageQueue.length > 0) {
+                    const message = messageQueue.shift();
+                    dlog('Processing message from queue, remaining:', messageQueue.length);
+
+                    try {
+                        await playTTSSingle(message.text, message.volume, message.speed);
+                    } catch (error) {
+                        dlog('Error playing TTS:', error);
+                    }
+                }
+
+                isProcessingQueue = false;
+                dlog('Queue processor finished');
+            }
+
+            // Funkcja dodająca wiadomość do kolejki
+            function addToQueue(text, volumeLevel, speedValue) {
+                messageQueue.push({
+                    text: text,
+                    volume: volumeLevel,
+                    speed: speedValue
+                });
+                dlog('Added to queue. Queue length:', messageQueue.length);
+
+                if (!isProcessingQueue) {
+                    processQueue();
+                }
+            }
+
+            // Funkcja do pomijania aktualnego TTS
+            function skipCurrentTTS() {
+                dlog('Skipping current TTS');
+                if (audio) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    audio = null;
+                }
+                if (currentUtterance) {
+                    speechSynthesis.cancel();
+                    currentUtterance = null;
+                }
+            }
+            // ===============================================
+
+            function hasBroadcasterBadge(badges) {
+                return badges && badges.some(badge => badge.type === 'broadcaster');
+            }
+
+            // Dane kanału Kick - przez własny proxy /api/kick-channel
+            // (omija CORS i ograniczenia, które potrafią pojawić się
+            // w webview aplikacji mobilnych)
+            async function fetchUserData(username) {
+                const response = await fetch('/api/kick-channel?name=' + encodeURIComponent(username));
+                if (!response.ok) {
+                    throw new Error('kick-channel proxy HTTP ' + response.status);
+                }
+                return await response.json();
+            }
+
+            // Sprawdzenie obserwowania - przez własny proxy /api/kick-follow
+            async function isFollowedChannel(channelName, username) {
+                if (!follower) return true;
+                const url = '/api/kick-follow?channel=' + encodeURIComponent(channelName) + '&user=' + encodeURIComponent(username);
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error('kick-follow proxy HTTP ' + response.status);
+                    }
+                    const data = await response.json();
+                    return data.following_since !== null && data.following_since !== undefined;
+                } catch (error) {
+                    dlog('Follower check error:', error);
+                    return false;
+                }
+            }
+
+            function checkSenderBadges(badges, config, anyoneMode) {
+                if (anyoneMode) return true;
+
+                if (badges) {
+                    const enabledBadges = Object.keys(config).filter(key => config[key]);
+                    const senderBadges = badges.map(badge => badge.type);
+                    const hasPermission = senderBadges.some(badge => enabledBadges.includes(badge));
+                    return hasPermission;
+                }
+                return false;
+            }
+
+            // Load voices for Web Speech API (jeśli dostępne)
+            if (speechSynthesis && speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = () => {
+                    const v = speechSynthesis.getVoices();
+                    dlog('Web Speech API - dostępne głosy:', v.length);
+                };
+            }
+
+            let reconnectAttempts = 0;
+            let chat = null;
+
+            function connectChat() {
+                dlog('Łączenie z Kick (WebSocket)...');
+                chat = new WebSocket('wss://ws-us2.pusher.com/app/32cbd69e4b950bf97679?protocol=7&client=js&version=7.6.0&flash=false');
+
+                chat.addEventListener('open', async () => {
+                    dlog('WebSocket połączony, pobieram dane kanału...');
+                    try {
+                        const userData = await fetchUserData(kick);
+                        if (!userData || !userData.chatroom || !userData.chatroom.id) {
+                            dlog('Nie udało się odczytać chatroom.id dla kanału', kick, '- sprawdź nazwę kanału i /api/kick-channel');
+                            return;
+                        }
+                        chat.send(JSON.stringify({
+                            'event': 'pusher:subscribe',
+                            'data': {
+                                'auth': '',
+                                'channel': 'chatrooms.' + userData.chatroom.id + '.v2'
+                            }
+                        }));
+                        reconnectAttempts = 0;
+                        dlog('Połączono z czatem Kick -', kick, '(chatroom', userData.chatroom.id + ')');
+                    } catch (err) {
+                        dlog('Błąd pobierania danych kanału:', err);
+                    }
+                });
+
+                chat.addEventListener('message', async messageEvent => {
+                    let parsedMessage;
+                    try {
+                        parsedMessage = JSON.parse(messageEvent.data);
+                    } catch (e) {
+                        return;
+                    }
+
+                    if (parsedMessage.event !== 'App\\Events\\ChatMessageEvent') {
+                        return;
+                    }
+
+                    let messageData = JSON.parse(parsedMessage.data);
+                    let content = messageData.content;
+                    let sender = messageData.sender;
+                    let username = sender.username;
+                    let identity = sender.identity;
+                    let badges = identity.badges;
+
+                    const isBroadcaster = hasBroadcasterBadge(badges);
+                    const isFollower = await isFollowedChannel(kick, username);
+
+                    if (follower && !isFollower && !isBroadcaster) {
+                        return;
+                    }
+
+                    // Handle !skiptts command from broadcaster
+                    if (isBroadcaster && content.toLowerCase().trim() === '!skiptts') {
+                        skipCurrentTTS();
+                        return;
+                    }
+
+                    // Process links
+                    let cleanContent;
+                    if (readlinks) {
+                        cleanContent = content.replace(/\b(?:https?|ftp|file):\/\/\S+/gi, 'LINK');
+                    } else {
+                        cleanContent = content.replace(/\b(?:https?|ftp|file):\/\/\S+/gi, '');
+                    }
+
+                    if (content.startsWith('!')) {
+                        return;
+                    }
+
+                    if (excludedKickBots.includes(username.toLowerCase())) {
+                        return;
+                    }
+
+                    if (checkSenderBadges(badges, badgesConfig, anyone)) {
+                        let textToSpeak = cleanContent;
+
+                        if (pretext) {
+                            if (!cleanContent.toLowerCase().startsWith('tts')) {
+                                return;
+                            }
+                            textToSpeak = cleanContent.replace(/^tts\s?/i, '');
+                        }
+
+                        textToSpeak = textToSpeak.trim();
+
+                        // Process emotes
+                        if (reademotes) {
+                            textToSpeak = textToSpeak.replace(/\[emote:\d+:(\w+)\]/g, '$1');
+                        } else {
+                            textToSpeak = textToSpeak.replace(/\[emote:\d+:\w+\]/g, '');
+                        }
+
+                        // Clean up extra spaces
+                        textToSpeak = textToSpeak.replace(/\s+/g, ' ').trim();
+
+                        if (textToSpeak.length === 0) {
+                            return;
+                        }
+
+                        if (readnick) {
+                            textToSpeak = username + ' mówi: ' + textToSpeak;
+                        }
+
+                        addToQueue(textToSpeak, volume, speed);
+                    }
+                });
+
+                chat.addEventListener('error', (error) => {
+                    dlog('WebSocket error');
+                });
+
+                chat.addEventListener('close', () => {
+                    reconnectAttempts++;
+                    const delay = Math.min(30000, 5000 * reconnectAttempts);
+                    dlog('WebSocket zamknięty, ponowne łączenie za', (delay / 1000) + 's');
+                    setTimeout(connectChat, delay);
+                });
+            }
+
+            connectChat();
+        }
+    </script>
+</body>
+</html>
